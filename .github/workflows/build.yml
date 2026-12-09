@@ -1,0 +1,41 @@
+name: Build TuslakhUSB
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+
+      - name: Build (Release)
+        run: dotnet build TuslakhUSB/TuslakhUSB.csproj -c Release
+
+      - name: Package portable folder
+        shell: pwsh
+        run: |
+          $out = "dist/TuslakhUSB"
+          New-Item -ItemType Directory -Force -Path "$out/Apps" | Out-Null
+          Copy-Item "TuslakhUSB/bin/Release/net48/TuslakhUSB.exe" $out
+          if (Test-Path "TuslakhUSB/bin/Release/net48/TuslakhUSB.exe.config") {
+            Copy-Item "TuslakhUSB/bin/Release/net48/TuslakhUSB.exe.config" $out
+          }
+          Copy-Item "Apps/README.txt" "$out/Apps"
+          Get-ChildItem -Recurse dist | Select-Object FullName, Length
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: TuslakhUSB-portable
+          path: dist/TuslakhUSB
+          if-no-files-found: error
