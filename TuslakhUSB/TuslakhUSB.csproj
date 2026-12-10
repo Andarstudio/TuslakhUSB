@@ -2,7 +2,9 @@
 
   <PropertyGroup>
     <OutputType>WinExe</OutputType>
-    <TargetFramework>net48</TargetFramework>
+    <!-- .NET Framework 3.5 SP1 is built into Windows 7, so nothing has to be installed.
+         App.config lets newer systems (Win 8/10/11) run it on .NET 4.x instead. -->
+    <TargetFramework>net35</TargetFramework>
     <UseWindowsForms>true</UseWindowsForms>
     <LangVersion>7.3</LangVersion>
     <AssemblyName>TuslakhUSB</AssemblyName>
@@ -17,9 +19,9 @@
     <Company>Andarstudio</Company>
     <Copyright>Andarstudio 2026®</Copyright>
     <Description>TuslakhUSB - Download.Copy.Launch.Recovery</Description>
-    <Version>1.0.0</Version>
-    <AssemblyVersion>1.0.0.0</AssemblyVersion>
-    <FileVersion>1.0.0.0</FileVersion>
+    <Version>1.0.1</Version>
+    <AssemblyVersion>1.0.1.0</AssemblyVersion>
+    <FileVersion>1.0.1.0</FileVersion>
     <DebugType>none</DebugType>
   </PropertyGroup>
 

@@ -4,10 +4,12 @@ using System.Windows.Forms;
 
 namespace TuslakhUSB
 {
+    internal delegate void LaunchRequestedHandler(object sender, SoftwareItem item);
+
     internal sealed class SoftwareCard : Panel
     {
         private readonly SoftwareItem _item;
-        public event EventHandler<SoftwareItem> LaunchRequested;
+        public event LaunchRequestedHandler LaunchRequested;
 
         public SoftwareCard(SoftwareItem item, bool available, Image icon)
         {

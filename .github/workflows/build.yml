@@ -18,18 +18,17 @@ jobs:
         with:
           dotnet-version: 8.0.x
 
-      - name: Build (Release)
+      - name: Build (Release, .NET Framework 3.5 for Windows 7)
         run: dotnet build TuslakhUSB/TuslakhUSB.csproj -c Release
 
       - name: Package portable folder
         shell: pwsh
         run: |
+          $bin = "TuslakhUSB/bin/Release/net35"
           $out = "dist/TuslakhUSB"
           New-Item -ItemType Directory -Force -Path "$out/Apps" | Out-Null
-          Copy-Item "TuslakhUSB/bin/Release/net48/TuslakhUSB.exe" $out
-          if (Test-Path "TuslakhUSB/bin/Release/net48/TuslakhUSB.exe.config") {
-            Copy-Item "TuslakhUSB/bin/Release/net48/TuslakhUSB.exe.config" $out
-          }
+          Copy-Item "$bin/TuslakhUSB.exe" $out
+          Copy-Item "$bin/TuslakhUSB.exe.config" $out
           Copy-Item "Apps/README.txt" "$out/Apps"
           Get-ChildItem -Recurse dist | Select-Object FullName, Length
 
